@@ -2619,7 +2619,12 @@ const SEED_DATA = {
       expiryHours: 3.5,
       status: "claimed",
       claimedByNgo: "Robin Hood Food Relief Chapter",
-      volunteer: "Arjun Mehta",
+      volunteer: {
+        name: "Arjun Verma",
+        phone: "+91 91234 56780",
+        vehicle: "Eco-Van (KA-01-MJ-4491)",
+        eta: "15 mins"
+      },
       otp: "4317", // OTP was generated when the NGO claimed this listing
       notes: "Contact Operations Dock on arrival.",
       image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600"
@@ -3187,7 +3192,7 @@ window.notifications = new NotificationEngine();
 
 class Store {
   constructor() {
-    this.STORAGE_KEY = 'EXTRAPLATE_STATE_V7';
+    this.STORAGE_KEY = 'EXTRAPLATE_STATE_V8';
     this.channel = null;
     this.liveLocation = false; // true only after a successful browser geolocation fix
     this.listeners = [];
