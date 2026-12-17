@@ -858,16 +858,22 @@ p {
 }
 
 .brand-logo-img {
+  display: block;
+  flex: none;
   height: 38px;
   width: auto;
+  max-width: none;
   object-fit: contain;
+  overflow: visible;
 }
 
 .brand-badge-img {
+  display: block;
+  flex: none;
   height: 36px;
   width: 36px;
   border-radius: 8px;
-  object-fit: cover;
+  object-fit: contain;
   box-shadow: 0 2px 6px rgba(225, 29, 72, 0.2);
 }
 
@@ -981,7 +987,7 @@ main.app-content {
   .navbar-inner { gap: 0.5rem; }
   .brand-wrapper { gap: 0.45rem; min-width: 0; }
   .brand-badge-img { width: 32px; height: 32px; }
-  .brand-logo-img { height: 30px; max-width: 112px; }
+  .brand-logo-img { height: 30px; width: auto; max-width: 128px; }
   .user-session-pill {
     gap: 0.4rem;
     padding: 0.3rem 0.5rem;
@@ -1103,8 +1109,10 @@ main.app-content {
 }
 
 .welcome-app-icon {
+  display: block;
   width: 100px;
   height: 100px;
+  object-fit: contain;
   border-radius: 22px;
   box-shadow: 0 10px 30px rgba(225, 29, 72, 0.25);
   animation: float-badge 3s ease-in-out infinite;
