@@ -939,6 +939,60 @@ main.app-content {
   font-size: 0.78rem;
 }
 
+/* Header layout + small-screen fixes */
+.top-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.top-strip-note {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+.top-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.navbar-session-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .app-container { padding: 0 1rem; }
+  .top-strip { padding: 0.5rem 0; }
+  .top-strip-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .top-strip-left { justify-content: center; }
+  .top-strip-note { display: none; }
+  .top-strip-actions { justify-content: center; }
+  .live-pill { font-size: 0.64rem; white-space: nowrap; }
+  .btn-sim { font-size: 0.7rem; padding: 0.28rem 0.55rem; }
+  .navbar-inner { gap: 0.5rem; }
+  .brand-wrapper { gap: 0.45rem; min-width: 0; }
+  .brand-badge-img { width: 32px; height: 32px; }
+  .brand-logo-img { height: 30px; max-width: 112px; }
+  .user-session-pill {
+    gap: 0.4rem;
+    padding: 0.3rem 0.5rem;
+    white-space: nowrap;
+  }
+  #session-phone-text { display: none; }
+  main.app-content { padding-top: 1.25rem; }
+  .welcome-title { font-size: 2.25rem; }
+  .welcome-subtitle { font-size: 1rem; }
+}
+
 </style>
   <style>
 /* ==========================================================================
@@ -1602,6 +1656,149 @@ main.app-content {
 .pin-label::before { display: none; }
 .labels-off .pin-label { display: none !important; }
 
+/* Map panel + resilient tile fallback */
+.map-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-subtle);
+}
+.map-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.map-panel-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+.map-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.locality-map {
+  height: 380px;
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  z-index: 0;
+}
+/* If every street-tile provider is blocked by the network, the map still
+   reads as a locality board instead of a blank grey box. Real tiles cover
+   this backdrop as soon as they load. */
+.locality-map.leaflet-container {
+  background-color: #edf3e7;
+  background-image:
+    linear-gradient(rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 22% 28%, rgba(187, 247, 208, 0.55), transparent 34%),
+    radial-gradient(circle at 82% 72%, rgba(191, 219, 254, 0.5), transparent 36%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+  font-family: inherit;
+}
+.map-tile-status {
+  max-width: min(330px, calc(100vw - 5rem));
+  background: rgba(255, 255, 255, 0.94);
+  color: #334155;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.map-tile-status[hidden] { display: none !important; }
+
+/* Food photos: a branded backdrop sits behind every photo, and app.js swaps
+   in an inline placeholder if the photo host is unreachable. */
+.food-card-img-wrap {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 48%, #fef3c7 100%);
+}
+.food-card-img-wrap::after {
+  content: "🍲 ExtraPlate";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #be123c;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.food-card-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: transparent;
+}
+.food-card-overlay-badge { z-index: 3; }
+
+@media (max-width: 640px) {
+  .map-panel { padding: 0.8rem; }
+  .map-panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .map-panel-title { font-size: 1rem; }
+  .map-actions { justify-content: flex-start; }
+  .map-actions .btn { flex: 1 1 auto; }
+  .map-actions .live-location-badge { flex: 1 1 100%; }
+  .locality-map { height: 320px; }
+  .pin-label {
+    font-size: 9px;
+    max-width: 96px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .portal-hero { padding: 1.25rem; }
+  .portal-hero-title { font-size: 1.45rem; }
+  .portal-hero > div:last-child,
+  .portal-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .portal-hero > div:last-child .btn,
+  .portal-hero-actions .btn {
+    flex: 1 1 150px;
+    white-space: normal;
+    text-align: center;
+  }
+  .zone-filter-bar { align-items: stretch; padding: 0.85rem; }
+  .zone-pills-group {
+    width: 100%;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-strip .btn-sim { font-size: 0.7rem; padding: 0.28rem 0.55rem; }
+  .welcome-hero .welcome-title { font-size: 2.25rem; }
+  .welcome-hero .welcome-subtitle { font-size: 1rem; }
+}
+
 </style>
   <style>
 /* ==========================================================================
@@ -1710,13 +1907,13 @@ main.app-content {
 
   <!-- Top Real-Time Simulation Strip -->
   <aside class="top-strip">
-    <div class="app-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div class="app-container top-strip-inner">
       <div class="top-strip-left">
         <div class="live-pill">
           <span class="pulse-red"></span>
           <span>Live Food Rescue Network</span>
         </div>
-        <span style="font-size: 0.78rem; opacity: 0.85;">
+        <span class="top-strip-note">
           Cross-Tab Real-time Broadcast Active • Open in 2 tabs to test live sync
         </span>
       </div>
@@ -1745,7 +1942,7 @@ main.app-content {
         </div>
 
         <!-- Session status or navigation -->
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="navbar-session-wrap">
           <div id="navbar-user-session" class="user-session-pill" style="display: none;">
             <span class="role-badge" id="session-role-text">Hotel</span>
             <span id="session-phone-text" style="color: #475569; font-size: 0.78rem;">+91 98765 43210</span>
@@ -1824,13 +2021,13 @@ main.app-content {
         </div>
             <!-- Viva Demo quick steps -->
       <section style="margin-top:2.5rem;background:#fff1f2;border:1px solid #fecdd3;border-radius:1rem;padding:1.25rem;box-shadow:var(--shadow-subtle);">
-        <h2 style="margin-bottom:0.5rem;">🎓 Viva Demo \u2014 Full Flow in 2 Minutes</h2>
+        <h2 style="margin-bottom:0.5rem;">🎓 Viva Demo — Full Flow in 2 Minutes</h2>
         <div style="font-size:0.92rem;color:#334155;line-height:1.9;">
-          <div><strong>1.</strong> Login as <strong>Hotel</strong> \u2192 open a food listing \u2192 note: <strong>no OTP yet</strong></div>
+          <div><strong>1.</strong> Login as <strong>Hotel</strong> → open a food listing → note: <strong>no OTP yet</strong></div>
           <div><strong>2.</strong> Click <strong>Switch Role</strong> (top right)</div>
-          <div><strong>3.</strong> Login as <strong>NGO</strong> \u2192 <strong>Claim</strong> the same food for pickup</div>
-          <div><strong>4.</strong> \U0001f510 <strong>OTP generates at this moment</strong> \u2192 it appears in the donor\'s portal only</div>
-          <div><strong>5.</strong> Enter the OTP at pickup \u2192 rescue completes \u2192 <strong>donor certificate</strong> is generated</div>
+          <div><strong>3.</strong> Login as <strong>NGO</strong> → <strong>Claim</strong> the same food for pickup</div>
+          <div><strong>4.</strong> 🔐 <strong>OTP generates at this moment</strong> → it appears in the donor's portal only</div>
+          <div><strong>5.</strong> Enter the OTP at pickup → rescue completes → <strong>donor certificate</strong> is generated</div>
         </div>
       </section>
             <!-- City Impact Hub (home) -->
@@ -1890,17 +2087,17 @@ main.app-content {
         </div>
 
         <!-- Live Locality GPS Map -->
-        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 1rem; margin-bottom: 2rem; box-shadow: var(--shadow-subtle);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <div style="font-weight: 700; font-size: 0.95rem;">🗺️ Your Locality GPS Map & Live Drops</div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div class="map-panel">
+          <div class="map-panel-header">
+            <div class="map-panel-title">🗺️ Your Locality GPS Map & Live Drops</div>
+            <div class="map-actions">
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.requestLiveLocation()">📍 Use my live location</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.centerOnUser('portal_hotel-map')">Re-center</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.useDemoCentre()">🏫 Demo Centre</button>
               <span class="live-location-badge" style="align-self:center;font-size:0.78rem;font-weight:700;color:#059669;">📍 Centre: Knowledge Park 2, Greater Noida</span>
             </div>
           </div>
-          <div id="portal_hotel-map" style="height: 380px; width: 100%; border-radius: 0.85rem; border: 1px solid var(--border-color);"></div>
+          <div id="portal_hotel-map" class="locality-map"></div>
           <p class="location-status" style="font-size:0.8rem;color:#475569;margin-top:0.6rem;">📍 Centre: Knowledge Park 2, Greater Noida (28.46243, 77.49474). Click “Use my live location” to switch to your live GPS.</p>
         </div>
 
@@ -1946,17 +2143,17 @@ main.app-content {
         </div>
 
         <!-- Live Locality GPS Map -->
-        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 1rem; margin-bottom: 2rem; box-shadow: var(--shadow-subtle);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <div style="font-weight: 700; font-size: 0.95rem;">🗺️ Your Locality GPS Map</div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div class="map-panel">
+          <div class="map-panel-header">
+            <div class="map-panel-title">🗺️ Your Locality GPS Map</div>
+            <div class="map-actions">
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.requestLiveLocation()">📍 Use my live location</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.centerOnUser('portal_host-map')">Re-center</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.useDemoCentre()">🏫 Demo Centre</button>
               <span class="live-location-badge" style="align-self:center;font-size:0.78rem;font-weight:700;color:#059669;">📍 Centre: Knowledge Park 2, Greater Noida</span>
             </div>
           </div>
-          <div id="portal_host-map" style="height: 380px; width: 100%; border-radius: 0.85rem; border: 1px solid var(--border-color);"></div>
+          <div id="portal_host-map" class="locality-map"></div>
           <p class="location-status" style="font-size:0.8rem;color:#475569;margin-top:0.6rem;">📍 Centre: Knowledge Park 2, Greater Noida (28.46243, 77.49474). Click “Use my live location” to switch to your live GPS.</p>
         </div>
 
@@ -1980,7 +2177,7 @@ main.app-content {
               Scan food drops in your locality zones, claim pickups, dispatch drivers, and verify the host's 4-digit OTP upon arrival.
             </p>
           </div>
-          <div style="display: flex; gap: 0.5rem;">
+          <div class="portal-hero-actions">
             <button class="btn btn-secondary" onclick="window.notifications.playSound('urgent')">
               🔊 Test Chime
             </button>
@@ -2005,17 +2202,17 @@ main.app-content {
         </div>
 
         <!-- Live Locality GPS Map -->
-        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 1rem; margin-bottom: 2rem; box-shadow: var(--shadow-subtle);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <div style="font-weight: 700; font-size: 0.95rem;">🗺️ Live Locality GPS Radar</div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div class="map-panel">
+          <div class="map-panel-header">
+            <div class="map-panel-title">🗺️ Live Locality GPS Radar</div>
+            <div class="map-actions">
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.requestLiveLocation()">📍 Use my live location</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.centerOnUser('portal_ngo-map')">Re-center</button>
               <button class="btn btn-secondary btn-sm" onclick="window.rescueMap.useDemoCentre()">🏫 Demo Centre</button>
               <span class="live-location-badge" style="align-self:center;font-size:0.78rem;font-weight:700;color:#059669;">📍 Centre: Knowledge Park 2, Greater Noida</span>
             </div>
           </div>
-          <div id="portal_ngo-map" style="height: 380px; width: 100%; border-radius: 0.85rem; border: 1px solid var(--border-color);"></div>
+          <div id="portal_ngo-map" class="locality-map"></div>
           <p class="location-status" style="font-size:0.8rem;color:#475569;margin-top:0.6rem;">📍 Centre: Knowledge Park 2, Greater Noida (28.46243, 77.49474). Click “Use my live location” to switch to your live GPS.</p>
         </div>
 
@@ -3239,41 +3436,68 @@ class FoodRescueMap {
       zoomControl: true
     });
 
-    // Tile providers, tried in order until one actually loads: CARTO Voyager
-    // (fast CDN street map) → OpenStreetMap → Esri World Street Map. Some
-    // networks block or stall one server; the chain makes sure the map is
-    // grey only if every provider is unreachable.
-    const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      maxZoom: 19
-    });
+    // Tile providers, tried in order until one actually loads:
+    // OpenStreetMap → Esri World Street Map → OpenTopoMap. CARTO is
+    // deliberately not used: its basemap endpoint now returns successfully
+    // loaded "API KEY REQUIRED" watermark tiles, so a load/error fallback
+    // would never trigger and the streets would stay hidden.
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
     });
     const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; Esri &mdash; Source: Esri, OpenStreetMap contributors',
       maxZoom: 19
     });
-    const tileChain = [carto, osm, esri];
+    const openTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+      maxZoom: 17
+    });
+    const tileChain = [osm, esri, openTopo];
+    const tileStatus = L.control({ position: 'bottomleft' });
+    tileStatus.onAdd = () => {
+      const div = L.DomUtil.create('div', 'map-tile-status');
+      div.textContent = 'Loading street map…';
+      return div;
+    };
+    tileStatus.addTo(map);
+    const setTileStatus = (message) => {
+      const el = tileStatus.getContainer();
+      if (!el) return;
+      el.hidden = !message;
+      if (message) el.textContent = message;
+    };
+
     const armTileFallback = (idx) => {
       const layer = tileChain[idx];
-      if (!layer) return;
-      let errors = 0, loaded = 0;
-      layer.on('tileload', () => { loaded += 1; });
+      if (!layer) {
+        setTileStatus('Street tiles could not load on this network — pins, labels and distance zones still work.');
+        return;
+      }
+      let errors = 0, loaded = 0, settled = false;
+      const tryNextProvider = () => {
+        if (settled || loaded > 0 || !map.hasLayer(layer)) return;
+        settled = true;
+        map.removeLayer(layer);
+        if (tileChain[idx + 1]) {
+          setTileStatus('Trying another street-map provider…');
+          tileChain[idx + 1].addTo(map);
+          armTileFallback(idx + 1);
+        } else {
+          setTileStatus('Street tiles could not load on this network — pins, labels and distance zones still work.');
+        }
+      };
+      layer.on('tileload', () => {
+        loaded += 1;
+        if (loaded >= 2) setTileStatus('');
+      });
       layer.on('tileerror', () => {
         errors += 1;
-        if (errors >= 4 && map.hasLayer(layer) && tileChain[idx + 1]) {
-          map.removeLayer(layer); tileChain[idx + 1].addTo(map); armTileFallback(idx + 1);
-        }
+        if (errors >= 4) tryNextProvider();
       });
-      setTimeout(() => {
-        if (loaded === 0 && map.hasLayer(layer) && tileChain[idx + 1]) {
-          map.removeLayer(layer); tileChain[idx + 1].addTo(map); armTileFallback(idx + 1);
-        }
-      }, 3500);
+      setTimeout(tryNextProvider, 3500);
     };
-    carto.addTo(map);
+    tileChain[0].addTo(map);
     armTileFallback(0);
 
     this.markersLayers[elementId] = L.layerGroup().addTo(map);
@@ -3420,8 +3644,10 @@ class FoodRescueMap {
 
     // Name labels help up to the 20 km zone; beyond that the pins are spread
     // across a whole district and labels would collide — the list below the
-    // map still names every food location there.
-    map.getContainer().classList.toggle('labels-off', selectedZoneKm > 20);
+    // map still names every food location there. On narrow phone screens the
+    // permanent labels also collide, so tapping a pin shows its details.
+    const narrowMap = map.getContainer().clientWidth > 0 && map.getContainer().clientWidth < 520;
+    map.getContainer().classList.toggle('labels-off', selectedZoneKm > 20 || narrowMap);
 
     // 3. Filter and Render Food Drops within the Zone
     let pinIndex = 0;
@@ -3502,7 +3728,8 @@ class FoodRescueMap {
     });
 
     // Auto-fit zone circle bounds
-    map.fitBounds(zoneCircle.getBounds(), { padding: [25, 25], maxZoom: 15 });
+    const fitPadding = narrowMap ? [12, 12] : [25, 25];
+    map.fitBounds(zoneCircle.getBounds(), { padding: fitPadding, maxZoom: 15 });
   }
 
   calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -3649,6 +3876,25 @@ class ExtraPlateApp {
   constructor() {
     this.pendingLoginRole = null;
     this.selectedListingId = null;
+  }
+
+  // Food-card photos come from an external host. If that host is blocked or
+  // offline, swap in a self-contained ExtraPlate placeholder instead of
+  // leaving a broken-image icon and alt text over the card.
+  handleFoodImageError(img) {
+    if (!img || img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1f2"/><stop offset="0.55" stop-color="#ffe4e6"/><stop offset="1" stop-color="#fef3c7"/>
+      </linearGradient></defs>
+      <rect width="800" height="420" fill="url(#g)"/>
+      <circle cx="400" cy="168" r="72" fill="#ffffff" opacity="0.72"/>
+      <text x="400" y="196" text-anchor="middle" font-size="82">🍲</text>
+      <text x="400" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#be123c">ExtraPlate</text>
+      <text x="400" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#64748b">Surplus food rescue</text>
+    </svg>`;
+    img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
 
   init() {
@@ -3889,11 +4135,20 @@ class ExtraPlateApp {
   createHostCardHTML(item) {
     const timeMeta = this.calculateTimeLeft(item);
     const otp = item.otp; // Visible ONLY to the logged in hotel / host
+    // Seeded claims store the driver as a plain name; claims made in the demo
+    // store a driver object. Normalise both so cards never show "undefined".
+    const volunteer = typeof item.volunteer === 'string'
+      ? { name: item.volunteer }
+      : (item.volunteer || {});
+    const driverLine = volunteer.name
+      ? `Driver: ${volunteer.name}${volunteer.phone ? ` (${volunteer.phone})` : ''}`
+      : 'Driver: En route';
+    const etaLine = volunteer.eta ? `ETA: ~${volunteer.eta}` : 'ETA: On the way';
 
     return `
       <div class="food-card">
         <div class="food-card-img-wrap">
-          <img class="food-card-img" src="${item.image}" alt="${item.eventTitle}">
+          <img class="food-card-img" src="${item.image}" alt="" loading="lazy" decoding="async" onerror="window.app.handleFoodImageError(this)">
           <div class="food-card-overlay-badge">
             <span class="badge ${item.status === 'available' ? 'badge-available' : item.status === 'claimed' ? 'badge-claimed' : 'badge-completed'}">
               ${item.status.toUpperCase()}
@@ -3944,8 +4199,8 @@ class ExtraPlateApp {
           ${item.status === 'claimed' ? `
             <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; font-size: 13px;">
               <strong style="color: #1e40af; display:block;">Assigned NGO: ${item.claimedByNgo}</strong>
-              <div style="color: #3b82f6;">Driver: ${item.volunteer ? item.volunteer.name : 'En route'} (${item.volunteer ? item.volunteer.phone : ''})</div>
-              <div style="color: #64748b; font-size: 11px;">ETA: ~${item.volunteer ? item.volunteer.eta : '15 mins'}</div>
+              <div style="color: #3b82f6;">${driverLine}</div>
+              <div style="color: #64748b; font-size: 11px;">${etaLine}</div>
             </div>
           ` : ''}
         </div>
@@ -3976,7 +4231,7 @@ class ExtraPlateApp {
     return `
       <div class="food-card">
         <div class="food-card-img-wrap">
-          <img class="food-card-img" src="${item.image}" alt="${item.eventTitle}">
+          <img class="food-card-img" src="${item.image}" alt="" loading="lazy" decoding="async" onerror="window.app.handleFoodImageError(this)">
           <div class="food-card-overlay-badge">
             <span class="badge ${item.status === 'available' ? 'badge-available' : item.status === 'claimed' ? 'badge-claimed' : 'badge-completed'}">
               ${item.status.toUpperCase()}
