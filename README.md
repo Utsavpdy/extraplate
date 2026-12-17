@@ -1,6 +1,6 @@
 # ExtraPlate — Smart Surplus Food Rescue & Sharing Platform
 
-> **v2:** Content and features ported from the original project demo (foodnxt.netlify.app) — real event listings (ITS Fest, Aarav Birthday, Tech Conclave, Wedding at Pari Chowk, KP-2 Brunch), the verified NGO directory (Robin Hood Food Relief Chapter, Akshaya Feed India Trust, Hope Haven Shelter & Kitchen), original impact figures (18,450 meals / 7,380 kg / 18,450 kg CO2), Top Donors leaderboard, donation certificate with 80G note, Simulate Drop, zone pills and live-location radar centred on Knowledge Park 2, Greater Noida.
+> **v2:** Updated ExtraPlate demo — real event listings (ITS Fest, Aarav Birthday, Tech Conclave, Wedding at Pari Chowk, KP-2 Brunch), the verified NGO directory (Robin Hood Food Relief Chapter, Akshaya Feed India Trust, Hope Haven Shelter & Kitchen), impact figures (18,450 meals / 7,380 kg / 18,450 kg CO2), Top Donors leaderboard, donation certificate with 80G note, Simulate Drop, zone pills and live-location radar centred on Knowledge Park 2, Greater Noida.
 
 **Rescue Surplus. Reduce Waste. Feed More.**
 
@@ -52,3 +52,4 @@ project presentation.
 **Team:** Utsav Pandey • Utkarsh Raj • Tejas Mani Tripathi
 **Guide:** Mr. Abhishek Shivhare — CSE, I.T.S Engineering College, Greater Noida
 > **v2:** Updated ExtraPlate demo — real event listings (ITS Fest, Aarav Birthday, Tech Conclave, Wedding at Pari Chowk, KP-2 Brunch), the verified NGO directory (Robin Hood Food Relief Chapter, Akshaya Feed India Trust, Hope Haven Shelter & Kitchen), impact figures (18,450 meals / 7,380 kg / 18,450 kg CO2), Top Donors leaderboard, donation certificate with 80G note, Simulate Drop, zone pills and live-location radar centred on Knowledge Park 2, Greater Noida.
+> **v2:** Updated ExtraPlate demo — real event listings (ITS Fest, Aarav Birthday, Tech Conclave, Wedding at Pari Chowk, KP-2 Brunch), the verified NGO directory (Robin Hood Food Relief Chapter, Akshaya Feed India Trust, Hope Haven Shelter & Kitchen), impact figures (18,450 meals / 7,380 kg / 18,450 kg CO2), Top Donors leaderboard, donation certificate with 80G note, Simulate Drop, zone pills and live
